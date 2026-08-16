@@ -2,9 +2,12 @@
 This is a file to hold the logic for loading a file.
 """
 
-from pandas import DataFrame, read_csv
 from pathlib import Path
+
+from pandas import DataFrame, read_csv
+
 from .exceptions import UnsupportedFileTypeError
+
 
 def load_data(filepath) -> DataFrame:
     path = Path(filepath)
@@ -13,7 +16,7 @@ def load_data(filepath) -> DataFrame:
         raise FileNotFoundError(f"File not found: {filepath}")
         return None
 
-    if not path.suffix == ".csv":
+    if path.suffix != ".csv":
         raise UnsupportedFileTypeError(f"Unsupported File Type: {path.suffix}")
         return None
 
